@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Etiquetas OFF / TIMEOUT</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f4f6f8; color: #1a2332; }
+    header { padding: 1.25rem 1.5rem 0.5rem; }
+    h1 { margin: 0 0 0.35rem; font-size: 1.4rem; }
+    p { margin: 0.2rem 0; color: #5b6775; }
+    .actions {
+      display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; align-items: center;
+      padding: 0.8rem 1.5rem 1rem;
+    }
+    label.filter { display: inline-flex; gap: 0.35rem; align-items: center; font-weight: 600; }
+    input[type="date"] { font: inherit; padding: 0.35rem 0.4rem; }
+    button.btn, a.btn {
+      display: inline-block; background: #0b6e4f; color: #fff; text-decoration: none;
+      padding: 0.65rem 1rem; border-radius: 8px; font-weight: 600; border: 0;
+      font: inherit; cursor: pointer;
+    }
+    a.btn.secondary { background: #31556f; }
+    #visible-count { margin: 0; }
+    .wrap { overflow-x: auto; padding: 0 1.5rem 2rem; }
+    table { border-collapse: collapse; background: #fff; min-width: 100%; }
+    th, td { border: 1px solid #d7dee7; padding: 0.45rem 0.6rem; text-align: left; white-space: nowrap; }
+    th { background: #e8eef5; }
+    tr.band td { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Etiquetas ON en Twistic y OFF o TIMEOUT en el hotel</h1>
+    <p>Consulta: riu_meloneras · 106 etiquetas · 1 min 9.8 s</p>
+    <p>Solo lectura. Sirve para revisar e informar. El CSV se abre en Excel.</p>
+  </header>
+  <div class="actions">
+    <label class="filter">Última conexión desde <input type="date" id="from-date"></label>
+    <label class="filter">hasta <input type="date" id="to-date"></label>
+    <label class="filter"><input type="checkbox" id="include-empty" checked> Incluir sin fecha</label>
+    <button type="button" class="btn secondary" id="clear-filter">Quitar filtro</button>
+    <button type="button" class="btn" id="download-visible">Descargar CSV visible</button>
+    <a class="btn secondary" href="offlabels-20261126-125042.csv" download>Descargar CSV completo</a>
+    <p id="visible-count"></p>
+  </div>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>DATABASE</th><th>ID</th><th>LABEL NAME</th><th>MAC</th><th>STATUS TW</th><th>STATUS AT</th><th>TOTAL PAGE</th><th>NFC</th><th>RESPONSE MESSAGE</th><th>LAST CONNECTION</th></tr></thead>
+      <tbody>
+        <tr data-last="N/A"><td>riu_meloneras</td><td>118</td><td>BE7</td><td>0B47AEC1B695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>119</td><td>BE8</td><td>0B08F79FB699</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>162</td><td>C11</td><td>0B154173B69A</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>30</td><td>C2</td><td>0B45FE34B698</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>417</td><td>C26</td><td>0B45F6A6B69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>389</td><td>C7</td><td>0B47ADB5B695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>200</td><td>E4</td><td>0710CC61B695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>407</td><td>EXT101</td><td>0B45EE51B69A</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>563</td><td>EXT110-I5_h6_0B44CAB5B708</td><td>071CD211B691</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>564</td><td>EXT110-I5_h6_0B44CAB5B709</td><td>07F121C9B69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>565</td><td>EXT110-I5_h6_0B44CAB5B710</td><td>07F121DDB69E</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>566</td><td>EXT110-I5_h6_0B44CAB5B711</td><td>07F3B8F1B692</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>567</td><td>EXT110-I5_h6_0B44CAB5B712</td><td>07F3B9A1B696</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>568</td><td>EXT110-I5_h6_0B44CAB5B713</td><td>07F3B9A2B695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>569</td><td>EXT110-I5_h6_0B44CAB5B714</td><td>07F40D33B695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>595</td><td>EXT110-I5_h6_0B44CAB5B715</td><td>071CD631B697</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>596</td><td>EXT110-I5_h6_0B44CAB5B716</td><td>07F121D5B696</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>597</td><td>EXT110-I5_h6_0B44CAB5B717</td><td>07F121E4B694</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>598</td><td>EXT110-I5_h6_0B44CAB5B718</td><td>07F121EBB69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>303</td><td>EXT12</td><td>0B455AE0B69F</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>310</td><td>EXT19</td><td>0AC52E11B69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>320</td><td>EXT26</td><td>0AFA276BB693</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>347</td><td>EXT53</td><td>0B45FFBAB69F</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>348</td><td>EXT54</td><td>0B45FFC8B69A</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>349</td><td>EXT55</td><td>0B45FFE0B690</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>358</td><td>EXT64</td><td>0B4604E3B694</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>359</td><td>EXT65</td><td>0B4604E7B690</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>361</td><td>EXT67</td><td>0B4604EBB69C</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>362</td><td>EXT68</td><td>0B4604ECB69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>368</td><td>EXT74</td><td>0B47AEB3B690</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>376</td><td>EXT77</td><td>0AFA2DD5B69C</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>377</td><td>EXT78</td><td>0AFA2F88B696</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>393</td><td>EXT94</td><td>0710CC23B693</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>397</td><td>EXT98</td><td>0B44D77CB69E</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>176</td><td>F10</td><td>0B19AF21B691</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>177</td><td>F12</td><td>0B47AEDAB69F</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>181</td><td>F13</td><td>0B47AED1B694</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>164</td><td>F3</td><td>0B09EBF9B695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>220</td><td>F3-2</td><td>0710CC2BB69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>170</td><td>F4</td><td>0B09EBFDB691</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>172</td><td>F8</td><td>0B19AF20B690</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>173</td><td>F9</td><td>039A8DE9B696</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>11</td><td>H1</td><td>0B09E9E6B699</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>490</td><td>M12</td><td>0B47AEC1B695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>189</td><td>P15</td><td>06C3534DB692</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>86</td><td>P20</td><td>071C3D29B69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>194</td><td>P24</td><td>0B095C4CB697</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>185</td><td>P8</td><td>06C355DFB69F</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>81</td><td>Q4</td><td>0AFA2719B696</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>146</td><td>T1</td><td>0B45FE31B69D</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>150</td><td>T2</td><td>0B153FC8B693</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>528</td><td>X1</td><td>0B06F68DB695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>221</td><td>X102</td><td>06C16EF1B699</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>222</td><td>X103</td><td>06BF71EFB691</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>225</td><td>X106</td><td>071C3D76B691</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>228</td><td>X110</td><td>0710CB7CB69E</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>230</td><td>X112</td><td>06C3A63EB69C</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>232</td><td>X114</td><td>0710CB83B69E</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>233</td><td>X115</td><td>071C3D26B694</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>234</td><td>X116</td><td>0710CC1CB69F</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>235</td><td>X117</td><td>071C3D28B69A</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>237</td><td>X120</td><td>071C3D49B69D</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>239</td><td>X122</td><td>071C4382B693</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>244</td><td>X127</td><td>071C3D4EB69A</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>249</td><td>X133</td><td>071C43C6B693</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>252</td><td>X137</td><td>071C3E7EB69A</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>254</td><td>X139</td><td>0710CC1BB698</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>257</td><td>X142</td><td>0710CC09B69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>258</td><td>X143</td><td>071C3E6CB699</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>265</td><td>X151</td><td>071C3F40B696</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>266</td><td>X152</td><td>071C3D45B691</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>267</td><td>X153</td><td>071C3E98B692</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>35</td><td>X156</td><td>06C16DF2B699</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>20</td><td>X157</td><td>06C3541EB693</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>273</td><td>X159</td><td>071C3D51B694</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>274</td><td>X160</td><td>071C3D32B691</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>276</td><td>X162</td><td>071C3D25B697</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>278</td><td>X164</td><td>071C3D33B690</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>270</td><td>X166</td><td>071C43C7B692</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>604</td><td>X20</td><td>0B19EA53B695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>605</td><td>X21</td><td>0B19EAA0B699</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>606</td><td>X22</td><td>0B19ED8EB692</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>607</td><td>X23</td><td>0B19ED94B699</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>608</td><td>X24</td><td>0B19EDB0B69F</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>609</td><td>X25</td><td>0B45FFC9B69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>610</td><td>X27</td><td>0B45FFCAB698</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>611</td><td>X28</td><td>0B45FFE8B698</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>148</td><td>X29</td><td>0B47AFABB698</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>149</td><td>X30</td><td>06C17223B69B</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>151</td><td>X32</td><td>06C16FDDB696</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>158</td><td>X39</td><td>06BF7217B695</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>161</td><td>X42</td><td>06C17123B698</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>165</td><td>X46</td><td>06C17145B698</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>166</td><td>X47</td><td>06C17143B69E</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>167</td><td>X48</td><td>06C17135B69F</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>168</td><td>X49</td><td>06C17127B69C</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>169</td><td>X50</td><td>0B45EE57B69C</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>534</td><td>X7</td><td>0B079D38B697</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>535</td><td>X8</td><td>0B079D39B696</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>536</td><td>X9</td><td>0B079D44B69C</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>213</td><td>X94</td><td>0B455ADDB691</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>214</td><td>X95</td><td>06BF723FB69F</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>215</td><td>X96</td><td>06BF722FB69E</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>216</td><td>X97</td><td>06BF7243B694</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>217</td><td>X98</td><td>06C16F9DB692</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr><tr data-last="N/A"><td>riu_meloneras</td><td>218</td><td>X99</td><td>06BF7252B694</td><td>ON</td><td>OFF</td><td>7</td><td>YES</td><td>SUCCESS</td><td>N/A</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+<script>
+(function () {
+  var fromEl = document.getElementById("from-date");
+  var toEl = document.getElementById("to-date");
+  var emptyEl = document.getElementById("include-empty");
+  var countEl = document.getElementById("visible-count");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tbody tr[data-last]"));
+
+  function parseStamp(text) {
+    var match = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})/.exec(String(text || "").trim());
+    if (!match) return null;
+    return new Date(match[1] + "T" + match[2]);
+  }
+  function dayStart(value) {
+    return value ? new Date(value + "T00:00:00") : null;
+  }
+  function dayEnd(value) {
+    return value ? new Date(value + "T23:59:59") : null;
+  }
+  function apply() {
+    var from = dayStart(fromEl.value);
+    var to = dayEnd(toEl.value);
+    var includeEmpty = emptyEl.checked;
+    var visible = 0;
+    rows.forEach(function (row) {
+      var stamp = parseStamp(row.getAttribute("data-last"));
+      var show = true;
+      if (!stamp) {
+        show = includeEmpty || (!from && !to);
+      } else {
+        if (from && stamp < from) show = false;
+        if (to && stamp > to) show = false;
+      }
+      row.hidden = !show;
+      if (show) {
+        visible += 1;
+        row.classList.toggle("band", visible % 2 === 0);
+      }
+    });
+    countEl.textContent = visible + " de " + rows.length + " etiquetas visibles";
+  }
+  function csvCell(value) {
+    return '"' + String(value).replace(/"/g, '""') + '"';
+  }
+  fromEl.addEventListener("change", apply);
+  toEl.addEventListener("change", apply);
+  emptyEl.addEventListener("change", apply);
+  document.getElementById("clear-filter").addEventListener("click", function () {
+    fromEl.value = "";
+    toEl.value = "";
+    emptyEl.checked = true;
+    apply();
+  });
+  document.getElementById("download-visible").addEventListener("click", function () {
+    var header = Array.prototype.map.call(document.querySelectorAll("thead th"), function (th) {
+      return th.textContent;
+    });
+    var lines = [header];
+    rows.forEach(function (row) {
+      if (row.hidden) return;
+      lines.push(Array.prototype.map.call(row.cells, function (cell) { return cell.textContent; }));
+    });
+    var csv = lines.map(function (line) { return line.map(csvCell).join(","); }).join("\r\n");
+    var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "filtrado-ultima-conexion.csv";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+  apply();
+})();
+</script>
+
+</body>
+</html>

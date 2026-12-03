@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>show-label 06C17143B69E</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --ink: #1a2332;
+      --muted: #5b6775;
+      --accent: #0b6e4f;
+      --accent-ink: #ffffff;
+      --line: #d7dee7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(160deg, #e8eef5 0%, var(--bg) 45%, #eef7f2 100%);
+      color: var(--ink);
+      padding: 1.5rem;
+    }
+    h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+    .sub { color: var(--muted); margin-bottom: 1.25rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem 1.2rem;
+      box-shadow: 0 8px 24px rgba(26, 35, 50, 0.06);
+    }
+    .card h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .75rem; margin: 0 0 1rem; }
+    dt { color: var(--muted); }
+    dd { margin: 0; font-weight: 600; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      padding: .65rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .btn:hover { filter: brightness(1.05); }
+    .preview { margin-top: 1rem; }
+    .preview img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .missing { color: var(--muted); }
+    .actions { margin: 1rem 0 1.25rem; display: flex; flex-wrap: wrap; gap: .6rem; }
+  </style>
+</head>
+<body>
+  <h1>Label X47</h1>
+  <p class="sub">MAC 06C17143B69E · com-labels show-label viewer</p>
+  <div class="actions">
+    <a class='btn' href='06C17143B69E-current.png' target='_blank' rel='noopener'>View current</a>
+    <a class='btn' href='06C17143B69E-previous.png' target='_blank' rel='noopener'>View previous</a>
+  </div>
+  <div class="grid">
+    
+    <section class="card">
+      <h2>Current image</h2>
+      <dl>
+        <dt>Page</dt><dd>1</dd>
+        <dt>State</dt><dd>TIMEOUT</dd>
+        <dt>Completed Date</dt><dd>N/A</dd>
+        <dt>Request Date</dt><dd>2026-10-19 05:30:53.000</dd>
+      </dl>
+      <a class="btn" href="06C17143B69E-current.png" target="_blank" rel="noopener">Open current image</a><div class="preview"><img src="06C17143B69E-current.png" alt="current label image"/></div>
+    </section>
+    
+    
+    <section class="card">
+      <h2>Previous image</h2>
+      <dl>
+        <dt>Page</dt><dd>1</dd>
+        <dt>State</dt><dd>TIMEOUT</dd>
+        <dt>Completed Date</dt><dd>N/A</dd>
+        <dt>Request Date</dt><dd>2026-10-19 04:33:15.000</dd>
+      </dl>
+      <a class="btn" href="06C17143B69E-previous.png" target="_blank" rel="noopener">Open previous image</a><div class="preview"><img src="06C17143B69E-previous.png" alt="previous label image"/></div>
+    </section>
+    
+  </div>
+</body>
+</html>

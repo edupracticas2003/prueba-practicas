@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Etiquetas OFF / TIMEOUT</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f4f6f8; color: #1a2332; }
+    header { padding: 1.25rem 1.5rem 0.5rem; }
+    h1 { margin: 0 0 0.35rem; font-size: 1.4rem; }
+    p { margin: 0.2rem 0; color: #5b6775; }
+    .actions {
+      display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; align-items: center;
+      padding: 0.8rem 1.5rem 1rem;
+    }
+    label.filter { display: inline-flex; gap: 0.35rem; align-items: center; font-weight: 600; }
+    input[type="date"] { font: inherit; padding: 0.35rem 0.4rem; }
+    button.btn, a.btn {
+      display: inline-block; background: #0b6e4f; color: #fff; text-decoration: none;
+      padding: 0.65rem 1rem; border-radius: 8px; font-weight: 600; border: 0;
+      font: inherit; cursor: pointer;
+    }
+    a.btn.secondary { background: #31556f; }
+    #visible-count { margin: 0; }
+    .wrap { overflow-x: auto; padding: 0 1.5rem 2rem; }
+    table { border-collapse: collapse; background: #fff; min-width: 100%; }
+    th, td { border: 1px solid #d7dee7; padding: 0.45rem 0.6rem; text-align: left; white-space: nowrap; }
+    th { background: #e8eef5; }
+    tr.band td { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Etiquetas ON en Twistic y OFF o TIMEOUT en el hotel</h1>
+    <p>Consulta: &quot;bd_twistic_demo&quot; · 0 etiquetas · 3.4 s</p>
+    <p>Solo lectura. Sirve para revisar e informar. El CSV se abre en Excel.</p>
+  </header>
+  <div class="actions">
+    <label class="filter">Última conexión desde <input type="date" id="from-date"></label>
+    <label class="filter">hasta <input type="date" id="to-date"></label>
+    <label class="filter"><input type="checkbox" id="include-empty" checked> Incluir sin fecha</label>
+    <button type="button" class="btn secondary" id="clear-filter">Quitar filtro</button>
+    <button type="button" class="btn" id="download-visible">Descargar CSV visible</button>
+    <a class="btn secondary" href="offlabels-20261126-124914.csv" download>Descargar CSV completo</a>
+    <p id="visible-count"></p>
+  </div>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>DATABASE</th><th>ID</th><th>LABEL NAME</th><th>MAC</th><th>STATUS TW</th><th>STATUS AT</th><th>TOTAL PAGE</th><th>NFC</th><th>RESPONSE MESSAGE</th><th>LAST CONNECTION</th></tr></thead>
+      <tbody>
+        <tr><td colspan="10">Ninguna etiqueta con ese filtro.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  
+<script>
+(function () {
+  var fromEl = document.getElementById("from-date");
+  var toEl = document.getElementById("to-date");
+  var emptyEl = document.getElementById("include-empty");
+  var countEl = document.getElementById("visible-count");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tbody tr[data-last]"));
+
+  function parseStamp(text) {
+    var match = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})/.exec(String(text || "").trim());
+    if (!match) return null;
+    return new Date(match[1] + "T" + match[2]);
+  }
+  function dayStart(value) {
+    return value ? new Date(value + "T00:00:00") : null;
+  }
+  function dayEnd(value) {
+    return value ? new Date(value + "T23:59:59") : null;
+  }
+  function apply() {
+    var from = dayStart(fromEl.value);
+    var to = dayEnd(toEl.value);
+    var includeEmpty = emptyEl.checked;
+    var visible = 0;
+    rows.forEach(function (row) {
+      var stamp = parseStamp(row.getAttribute("data-last"));
+      var show = true;
+      if (!stamp) {
+        show = includeEmpty || (!from && !to);
+      } else {
+        if (from && stamp < from) show = false;
+        if (to && stamp > to) show = false;
+      }
+      row.hidden = !show;
+      if (show) {
+        visible += 1;
+        row.classList.toggle("band", visible % 2 === 0);
+      }
+    });
+    countEl.textContent = visible + " de " + rows.length + " etiquetas visibles";
+  }
+  function csvCell(value) {
+    return '"' + String(value).replace(/"/g, '""') + '"';
+  }
+  fromEl.addEventListener("change", apply);
+  toEl.addEventListener("change", apply);
+  emptyEl.addEventListener("change", apply);
+  document.getElementById("clear-filter").addEventListener("click", function () {
+    fromEl.value = "";
+    toEl.value = "";
+    emptyEl.checked = true;
+    apply();
+  });
+  document.getElementById("download-visible").addEventListener("click", function () {
+    var header = Array.prototype.map.call(document.querySelectorAll("thead th"), function (th) {
+      return th.textContent;
+    });
+    var lines = [header];
+    rows.forEach(function (row) {
+      if (row.hidden) return;
+      lines.push(Array.prototype.map.call(row.cells, function (cell) { return cell.textContent; }));
+    });
+    var csv = lines.map(function (line) { return line.map(csvCell).join(","); }).join("\r\n");
+    var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "filtrado-ultima-conexion.csv";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+  apply();
+})();
+</script>
+
+</body>
+</html>

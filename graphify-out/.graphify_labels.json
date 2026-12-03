@@ -1,0 +1,23 @@
+{
+  "14": "Label image viewer",
+  "20": "Changelog and label viewer",
+  "40": "Salsa rosa current face",
+  "41": "Solum-only command tests",
+  "42": "List labels command tests",
+  "43": "Offlabels command tests",
+  "45": "Docker compose service",
+  "46": "Salsa rosa previous face",
+  "47": "Previous X3 place setting",
+  "50": "Current X8 place setting",
+  "51": "Previous banana shake label",
+  "52": "Current X47 place setting",
+  "53": "Current X3 place setting",
+  "54": "Previous X8 place setting",
+  "55": "Current banana shake label",
+  "58": "Previous X99 place setting",
+  "60": "Previous X47 place setting",
+  "61": "Changelog shell tests",
+  "62": "Current X99 place setting",
+  "63": "Changelog date validator",
+  "80": "CICD package init"
+}
